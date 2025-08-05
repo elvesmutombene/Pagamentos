@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmação de Pagamento</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="formulario" action="https://formsubmit.co/elvesmutombene97@gmail.com" method="POST">
+    <!-- Envia assunto e conteúdo direto -->
+    <input type="hidden" name="_subject" value="✅ Nova venda 250 MZN">
+    <input type="hidden" name="_captcha" value="false">
+
+    <label>Produto</label>
+    <input type="text" id="produto" name="Produto" value="Ebook Bolos no Pote" readonly>
+
+    <label>Nome</label>
+    <input type="text" id="nome" required>
+
+    <label>Método de pagamento</label>
+    <select id="metodo" required>
+      <option value="M-pesa">M-pesa</option>
+      <option value="E-mola">E-mola</option>
+    </select>
+
+    <label>Valor (MZN)</label>
+    <input type="number" id="valor" value="250" readonly>
+
+    <label>Código de transação</label>
+    <input type="text" id="codigo" required>
+
+    <label>Data de pagamento</label>
+    <input type="date" id="data" required>
+
+    <label>Hora de pagamento</label>
+    <input type="time" id="hora" required>
+
+    <button type="button" onclick="enviar()">Enviar</button>
+  </form>
+
+  <script>
+    function enviar() {
+      const nome = document.getElementById("nome").value;
+      const metodo = document.getElementById("metodo").value;
+      const valor = document.getElementById("valor").value;
+      const codigo = document.getElementById("codigo").value;
+      const data = document.getElementById("data").value;
+      const hora = document.getElementById("hora").value;
+
+      // Montar mensagem para o WhatsApp
+      const mensagem = `Olá, fiz o pagamento do *Ebook Bolos no Pote*.%0A%0A👤 Nome: ${nome}%0A💳 Método: ${metodo}%0A💰 Valor: ${valor} MZN%0A🧾 Código: ${codigo}%0A📅 Data: ${data}%0A🕒 Hora: ${hora}`;
+      const numero = "258849029376";
+      const link = `https://wa.me/${numero}?text=${mensagem}`;
+
+      window.open(link, '_blank');
+
+      // Envia o formulário por e-mail
+      document.getElementById("formulario").submit();
+    }
+  </script>
+
+</body>
+</html>
